@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misinformation Detection System</title>
+
+<style>
+body{
+font-family:Inter,system-ui,sans-serif;
+background:#0a192f;
+color:#ccd6f6;
+margin:0;
+line-height:1.7;
+}
+.container{max-width:1000px;margin:auto;padding:80px 20px}
+h1,h2{color:#64ffda}
+p,li{color:#8892b0}
+.section{margin-top:60px}
+.back{color:#64ffda;text-decoration:none;font-weight:600}
+
+.diagram{
+background:#112240;
+padding:20px;
+border-radius:12px;
+border:1px solid rgba(100,255,218,.2);
+margin-top:20px;
+}
+.diagram img{
+width:100%;
+border-radius:10px;
+cursor:zoom-in;
+}
+
+.download{
+display:inline-block;
+margin-top:20px;
+padding:12px 32px;
+border:2px solid #64ffda;
+color:#64ffda;
+border-radius:6px;
+text-decoration:none;
+font-weight:600;
+}
+
+.lightbox{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.85);
+z-index:3000;
+align-items:center;
+justify-content:center;
+}
+.lightbox img{
+max-width:95%;
+max-height:90%;
+border-radius:12px;
+}
+.lightbox span{
+position:absolute;
+top:20px;
+right:30px;
+font-size:2rem;
+color:#64ffda;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a href="../index.html#projects" class="back">← Back to Portfolio</a>
+
+<h1>Misinformation Detection on Social Media Platforms</h1>
+
+<p>
+An NLP-based system to detect and classify misleading or fake content
+from social media and news sources.
+</p>
+
+<a href="../assets/downloads/Misinformation_Project_Report.pdf"
+   class="download" download>
+⬇ Download Project PDF
+</a>
+
+<div class="section">
+<h2>System Architecture</h2>
+<div class="diagram">
+<img src="../assets/diagrams/misinformation-diagram.png"
+     onclick="openLightbox(this.src)">
+</div>
+</div>
+
+<div class="section">
+<h2>Workflow</h2>
+<ol>
+<li>Data scraping</li>
+<li>Text preprocessing</li>
+<li>NLP feature extraction</li>
+<li>ML-based classification</li>
+</ol>
+</div>
+
+<div class="section">
+<h2>Evaluation Metrics</h2>
+<ul>
+<li>Accuracy, Precision, Recall</li>
+<li>Reduced false positives via tuning</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>Limitations & Future Work</h2>
+<ul>
+<li>Dataset bias</li>
+<li>Limited language support</li>
+<li>Future: multilingual & real-time detection</li>
+</ul>
+</div>
+
+</div>
+
+<div class="lightbox" id="lightbox">
+<span onclick="closeLightbox()">✕</span>
+<img id="lb-img">
+</div>
+
+<script>
+function openLightbox(src){
+document.getElementById("lb-img").src = src;
+document.getElementById("lightbox").style.display="flex";
+}
+function closeLightbox(){
+document.getElementById("lightbox").style.display="none";
+}
+</script>
+</body>
+</html>
